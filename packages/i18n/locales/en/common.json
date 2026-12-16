@@ -7,6 +7,8 @@
   "second_one": "{{count}} second",
   "second_other": "{{count}} seconds",
   "upgrade_now": "Upgrade now",
+  "portfolio_booking_title": "Let’s <0>talk.</0>",
+  "portfolio_booking_back": "Back to the site",
   "untitled": "Untitled",
   "accept_invitation": "Accept invitation",
   "invalid_characters_in_name": "Only letters, numbers, spaces, and supported punctuation are allowed.",
