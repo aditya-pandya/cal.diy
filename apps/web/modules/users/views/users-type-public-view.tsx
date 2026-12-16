@@ -1,6 +1,8 @@
 "use client";
 
 import { getBookerWrapperClasses } from "@calcom/features/bookings/Booker/utils/getBookerWrapperClasses";
+import ServerTrans from "@calcom/lib/components/ServerTrans";
+import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { BookerWebWrapper as Booker } from "@calcom/web/modules/bookings/components/BookerWebWrapper";
 import BookingPageErrorBoundary from "@components/error/BookingPageErrorBoundary";
 import type { inferSSRProps } from "@lib/types/inferSSRProps";
@@ -21,6 +23,7 @@ export const getMultipleDurationValue = (
 };
 
 function Type({ slug, user, isEmbed, booking, isBrandingHidden, eventData, orgBannerUrl }: PageProps) {
+  const { t } = useLocale();
   const searchParams = useSearchParams();
 
   return (
@@ -29,20 +32,21 @@ function Type({ slug, user, isEmbed, booking, isBrandingHidden, eventData, orgBa
         <div className="ap-booking">
           <header className="ap-bar">
             <a href="https://aditya.pandya.co" className="ap-me">
-              <svg viewBox="0 0 22 12" aria-hidden="true">
-                <path d="M1.2 4.6 C4.6 1.4 8.4 2.2 11 7.6 C13.4 2.6 17.2 1.2 20.8 3.8" />
+              <svg viewBox="-20 -20 40 40" width="36" height="36" fill="#fa4720" aria-hidden="true">
+                {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                  <path key={angle} d="M-2-2-5-19H5L2-2Z" transform={`rotate(${angle})`} />
+                ))}
+                <circle r="4" />
               </svg>
               <span>Aditya Pandya</span>
             </a>
             <a href="https://aditya.pandya.co" className="ap-back">
-              Back to the site
+              {t("portfolio_booking_back")}
             </a>
           </header>
           <div className="ap-hero">
             <h1>
-              {"Let’s "}
-              <span className="ap-c2">t</span>
-              {"alk."}
+              <ServerTrans t={t} i18nKey="portfolio_booking_title" components={[<em key="talk" />]} />
             </h1>
           </div>
           <main className="ap-stage">

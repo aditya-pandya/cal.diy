@@ -428,18 +428,42 @@ html[dir="rtl"] .react-tel-input .flag-dropdown {
   font-synthesis-weight: none;
 }
 
-/* The public booking page, dressed as aditya.pandya.co: a golden field, the site's bar and headline,
-   and the booker as a cream paper sheet. Scoped to .ap-booking (users-type-public-view.tsx). */
+@font-face {
+  font-family: "Booking Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Booking Newsreader";
+  src: url("../fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Booking Newsreader";
+  src: url("../fonts/newsreader-italic-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Keep the portfolio type and palette inside the custom public page. */
 html:has(.ap-booking),
 body:has(.ap-booking) {
-  background: #ff7b1c;
+  background: #ffe897;
 }
+
 .ap-booking {
-  --ap-field: #ff7b1c;
-  --ap-ink: #2b0f24;
-  --ap-paper-ink: #1c1030;
-  --ap-acc: #5900e4;
-  --ap-gut: clamp(16px, 5vw, 84px);
+  --ap-field: #ffe897;
+  --ap-paper: #fff9ec;
+  --ap-ink: #171821;
+  --ap-blue: #253fd8;
+  --ap-gut: clamp(14px, 5.3vw, 84px);
+  --font-sans: "Booking Hanken Grotesk", system-ui, sans-serif;
+  --font-cal: "Booking Newsreader", Georgia, serif;
   display: flex;
   min-height: 100vh;
   min-height: 100svh;
@@ -448,88 +472,86 @@ body:has(.ap-booking) {
   color: var(--ap-ink);
   font-family: var(--font-sans);
 }
+
 .ap-bar {
   display: flex;
-  min-height: 56px;
+  min-height: clamp(62px, 8svh, 88px);
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   padding: env(safe-area-inset-top, 0px) max(var(--ap-gut), env(safe-area-inset-right, 0px)) 0
     max(var(--ap-gut), env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid #1718213b;
+  background: var(--ap-paper);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 650;
 }
+
 .ap-me {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   color: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 720;
   text-decoration: none;
 }
+
 .ap-me svg {
-  width: 22px;
-  height: 12px;
-  overflow: visible;
+  flex-shrink: 0;
+  width: clamp(26px, 8vw, 36px);
+  height: auto;
 }
-.ap-me path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+
 .ap-back {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   color: inherit;
-  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
+  text-align: end;
 }
+
+.ap-bar a:focus-visible,
+.ap-booking [data-testid="time"]:focus-visible {
+  outline: 2px solid var(--ap-blue);
+  outline-offset: 2px;
+}
+
 .ap-hero {
-  padding: clamp(8px, 3vh, 28px) var(--ap-gut) 0;
+  padding: clamp(16px, 3svh, 32px) var(--ap-gut) 0;
   text-align: center;
 }
+
 .ap-hero h1 {
   margin: 0;
-  color: inherit;
   font-family: var(--font-cal);
-  font-size: clamp(48px, 11vw, 92px);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-size: clamp(40px, 10vw, 82px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
-.ap-c2 {
-  margin: 0 0.01em 0 -0.01em;
-  color: var(--ap-acc);
-  font-family: var(--font-script);
-  font-size: 1.36em;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 0;
-  -webkit-text-stroke-width: 0.0135em;
+
+.ap-hero em {
+  color: var(--ap-blue);
 }
+
 .ap-stage {
   display: flex;
   flex: 1;
   justify-content: center;
-  padding: clamp(20px, 4vh, 40px) var(--ap-gut) clamp(32px, 6vh, 64px);
+  padding: clamp(12px, 2svh, 28px) var(--ap-gut) clamp(32px, 6svh, 64px);
 }
 /* the booker sits in the stage's padding rather than its own month-view margins */
 .ap-booking .main {
   margin-block: 0;
 }
 .ap-booking [data-testid="booker-container"] {
-  border: 0;
-  border-radius: 10px;
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.08),
-    0 30px 80px -30px rgba(20, 10, 40, 0.55);
+  border: 1px solid #1718213b;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px #5742131a;
 }
 /* month view's only header item is the layout switcher, fixed to the corner of the page */
 .ap-booking .\[grid-area\:header\].fixed {
@@ -537,9 +559,8 @@ body:has(.ap-booking) {
 }
 .ap-booking [data-testid="event-title"] {
   font-family: var(--font-cal);
-  font-synthesis-weight: none;
   font-size: 30px;
-  font-weight: 300;
+  font-weight: 520;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -547,21 +568,42 @@ body:has(.ap-booking) {
 .ap-booking [data-testid="selected-month-label"] + * {
   font-family: var(--font-cal);
   font-size: 22px;
-  font-weight: 300;
-  font-synthesis-weight: none;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 .ap-booking [data-testid="time"] {
   min-height: 42px;
-  border: 1.5px solid var(--ap-paper-ink);
+  border: 1.5px solid var(--ap-blue);
   border-radius: 9999px;
   background: transparent;
-  color: var(--ap-paper-ink);
+  color: var(--ap-blue);
   font-weight: 600;
 }
 @media (hover: hover) {
   .ap-booking [data-testid="time"]:not([disabled]):hover {
-    background: var(--ap-paper-ink);
-    color: #fff8ee;
+    background: var(--ap-blue);
+    color: var(--ap-paper);
+  }
+}
+
+/* The original holiday label stays in the button for assistive technology. */
+.ap-booking [data-testid="away-emoji"] {
+  font-size: 0;
+}
+
+.ap-booking [data-testid="away-emoji"]::after {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171821' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 6-9 7 7'/%3E%3Cg transform='rotate(-9 12 14)'%3E%3Crect x='2' y='9' width='20' height='11' rx='2' fill='%23ffcb45'/%3E%3Cpath d='M7 14.5h10'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .ap-booking [data-testid="away-emoji"]::after {
+    forced-color-adjust: none;
   }
 }
